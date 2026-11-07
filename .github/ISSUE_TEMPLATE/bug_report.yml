@@ -1,0 +1,89 @@
+name: 缺陷报告
+description: 程序行为不符合预期、报错或崩溃
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请先搜索是否已有相同 Issue。
+        安全问题请勿在此公开，请查看仓库根目录的 `SECURITY.md`。
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 问题描述
+      description: 实际发生了什么？期望的结果是什么？
+      placeholder: 例如：点击「立即备份」后没有生成任何副本，日志里出现……
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 双击 run_gui.bat
+        2. 打开一个 docx 并修改
+        3. 点击立即备份
+        4. ……
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志
+      description: 粘贴 `backup.log` 中相关片段，或界面底部日志。请先删除个人路径等信息。
+      render: text
+    validations:
+      required: false
+
+  - type: input
+    id: os
+    attributes:
+      label: 操作系统
+      placeholder: Windows 11 23H2
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Python 版本
+      description: 运行 `py -3 --version` 的结果
+      placeholder: Python 3.12.4
+    validations:
+      required: true
+
+  - type: dropdown
+    id: admin
+    attributes:
+      label: 是否以管理员身份运行
+      options:
+        - 否
+        - 是
+    validations:
+      required: true
+
+  - type: dropdown
+    id: entry
+    attributes:
+      label: 启动方式
+      options:
+        - run_gui.bat / gui.py
+        - run.bat / main.py
+        - start_silent.vbs
+        - 开机自启（启动文件夹）
+        - 开机自启（计划任务）
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其他信息
+      description: 截图、配置片段（请隐去个人信息）、是否同时运行了其他备份进程等。
+    validations:
+      required: false

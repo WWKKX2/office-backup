@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Windows / Python ${{ matrix.python-version }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12", "3.13"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Byte-compile
+        run: |
+          python -m py_compile main.py gui.py backup_core.py office_handle_scanner.py install_autostart.py console_util.py com_source.py selftest.py _probe.py
+
+      - name: CLI version
+        run: python main.py --version
+
+      - name: Self test
+        run: python selftest.py
+
+      - name: Check config template is valid JSON
+        run: python -c "import json,pathlib; json.loads(pathlib.Path('config.example.json').read_text(encoding='utf-8'))"
