@@ -20,3 +20,6 @@ Thumbs.db
 
 # 本地测试
 .office_backup_selftest/
+
+# 上传/打包暂存副本（由脚本生成，内容与仓库重复）
+office_backup_upload/
